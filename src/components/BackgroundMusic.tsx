@@ -55,7 +55,7 @@ export function BackgroundMusic() {
   const [on, setOn] = useState(false);
   /* false once the track is known to be missing */
   const [available, setAvailable] = useState(true);
-  const museum = usePathname() === "/";
+  const museum = usePathname() === "/museum";
 
   /* ask once, cheaply, whether there is a track: a HEAD request moves no audio */
   useEffect(() => {

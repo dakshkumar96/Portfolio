@@ -36,7 +36,7 @@ export function MuseumPhotos() {
         <figure key={exhibit.id} className="moment">
           <Image src={src} width={width} height={height} alt={`${exhibit.title}, ${describe(exhibit)}`} sizes="(max-width: 760px) 100vw, 380px" />
           <figcaption>
-            <h3>{exhibit.title}</h3>
+            <h4>{exhibit.title}</h4>
             <p>{exhibit.body}</p>
           </figcaption>
         </figure>
@@ -50,7 +50,7 @@ export function MuseumObjects() {
     <div className="interest-grid">
       {caseExhibits.map((exhibit) => (
         <article key={exhibit.id} className="interest">
-          <h3>{exhibit.title}</h3>
+          <h4>{exhibit.title}</h4>
           {exhibit.meta ? <p className="interest-meta">{exhibit.meta}</p> : null}
           <p>{exhibit.body}</p>
         </article>
@@ -69,7 +69,7 @@ export function ArtGallery() {
     <figure key={src} className="art-piece">
       <Image src={src} width={w} height={h} alt={`${exhibit.title}, ${exhibit.meta ?? ""}`} sizes={sizes} />
       <figcaption>
-        <h3>{exhibit.title}</h3>
+        <h5>{exhibit.title}</h5>
         {exhibit.meta ? <p className="interest-meta">{exhibit.meta}</p> : null}
         <p>{exhibit.body}</p>
         {exhibit.bullets?.map((line) => (
@@ -82,23 +82,23 @@ export function ArtGallery() {
   );
   return (
     <>
-      <section className="art-section">
-        <h2 className="art-heading">Posters</h2>
+      <div className="art-section">
+        <h4 className="art-heading">Posters</h4>
         <div className="art-grid art-grid-posters">
           {posters.map((entry) => piece(entry, 1080, 1350, "(max-width: 760px) 100vw, 360px"))}
         </div>
-      </section>
-      <section className="art-section">
-        <h2 className="art-heading">Thumbnails</h2>
+      </div>
+      <div className="art-section">
+        <h4 className="art-heading">Thumbnails</h4>
         <div className="art-grid art-grid-thumbs">
           {thumbs.map((entry) => piece(entry, 1280, 720, "(max-width: 760px) 100vw, 540px"))}
         </div>
-      </section>
+      </div>
       {numbers ? (
-        <section className="art-section">
-          <h2 className="art-heading">{numbers.title}</h2>
+        <div className="art-section">
+          <h4 className="art-heading">{numbers.title}</h4>
           <p className="art-numbers">{numbers.body}</p>
-        </section>
+        </div>
       ) : null}
     </>
   );

@@ -21,18 +21,6 @@ https://linkedin.com/in/dakshkumar96`,
   bio: "Final year computer science student at Royal Holloway, focused on AI. I left a small town in Pakistan to study in the UK, and now spend most of my time building RAG systems, agent harnesses and fine-tuned models. I'm good with people too, and I genuinely enjoy writing SQL.",
 };
 
-export const homeAbout = {
-  heading: "About Me",
-  paragraph:
-    "I'm a computer science student focused on AI. I came to the UK alone from Pano Aqil, a small town in Sindh, Pakistan. I enjoy building RAG systems, agent harnesses and fine-tuned models, and I care just as much about communication and working well with people. SQL is honestly one of my favourite things to write.",
-};
-
-export const categories = [
-  { slug: "dev", label: "Dev" },
-  { slug: "design", label: "Design" },
-  { slug: "blogs", label: "Blogs" },
-] as const;
-
 export type Project = {
   slug: string;
   title: string;
@@ -167,14 +155,24 @@ export const projects: Project[] = [
   },
 ];
 
+export type ExperienceGroup = "engineering" | "leadership" | "other";
+
 export type Experience = {
   slug: string;
   org: string;
   role: string;
   dates: string;
   location?: string;
+  group: ExperienceGroup;
   bullets: string[];
 };
+
+/** The order a technical recruiter reads in: the engineering work first. */
+export const experienceGroups: { id: ExperienceGroup; title: string }[] = [
+  { id: "engineering", title: "Engineering and research" },
+  { id: "leadership", title: "Leadership and community" },
+  { id: "other", title: "Other work" },
+];
 
 export const experience: Experience[] = [
   {
@@ -182,39 +180,11 @@ export const experience: Experience[] = [
     org: "NextRound",
     role: "Founding Product Engineer",
     dates: "Oct 2026 to present",
+    group: "engineering",
     bullets: [
       "One of the first engineers at an early stage startup building evidence based hiring, working directly with the CEO on the core product.",
       "Improving the portal and the candidate assessment experience, using feedback from early users to decide what to build first.",
       "Helping shape the product roadmap as the platform takes on more clients.",
-    ],
-  },
-  {
-    slug: "insanity-radio-host",
-    org: "Insanity Radio 103.2FM",
-    role: "Host",
-    dates: "Oct 2026 to present",
-    bullets: [
-      "Host Artificial Insanity, a live weekly show every Monday from 11am to 12pm on how AI already shapes everyday life, for people who think it has nothing to do with them.",
-      "Bring on Royal Holloway academics and people from industry as guests to talk about where AI is heading.",
-    ],
-  },
-  {
-    slug: "royal-holloway-hall-life-assistant",
-    org: "Royal Holloway",
-    role: "Hall Life Assistant",
-    dates: "Sep 2026 to present",
-    bullets: [
-      "Support residents across halls, running kitchen and flat meetings to check in on wellbeing and catch problems early.",
-      "Mediate between flatmates and point residents to the right university support when something serious happens.",
-    ],
-  },
-  {
-    slug: "royal-holloway-student-ambassador",
-    org: "Royal Holloway",
-    role: "Student Ambassador",
-    dates: "Sep 2026 to present",
-    bullets: [
-      "Talk with prospective students and their families at open days and campus tours, and adapt how I present the university to each visitor.",
     ],
   },
   {
@@ -223,6 +193,7 @@ export const experience: Experience[] = [
     role: "Research Assistant",
     dates: "May 2026 to Aug 2026",
     location: "Remote",
+    group: "engineering",
     bullets: [
       "Built an ML model that estimates exoplanet orbits in milliseconds, where Bayesian methods take hours.",
       "Built the synthetic data pipeline behind it, simulating planet signals from Kepler's equations with real noise taken from NASA telescope observations.",
@@ -233,6 +204,7 @@ export const experience: Experience[] = [
     org: "International Society, RHUL",
     role: "President",
     dates: "May 2026 to present",
+    group: "leadership",
     bullets: [
       "I run the society now. The year before, I was social media manager. I grew the Instagram by 112%, planned events, designed the posters and reels, and kept the content calendar going.",
       "Launched a digital membership system with Apple Wallet cards, giving members discounts at local stores and guaranteed interviews with partner job agencies.",
@@ -240,22 +212,46 @@ export const experience: Experience[] = [
     ],
   },
   {
+    slug: "insanity-radio-host",
+    org: "Insanity Radio 103.2FM",
+    role: "Host",
+    dates: "Oct 2026 to present",
+    group: "leadership",
+    bullets: [
+      "Host Artificial Insanity, a live weekly show every Monday from 11am to 12pm on how AI already shapes everyday life, for people who think it has nothing to do with them.",
+      "Bring on Royal Holloway academics and people from industry as guests to talk about where AI is heading.",
+    ],
+  },
+  {
+    slug: "royal-holloway-hall-life-assistant",
+    org: "Royal Holloway",
+    role: "Hall Life Assistant",
+    dates: "Sep 2026 to present",
+    group: "leadership",
+    bullets: [
+      "Support residents across halls, running kitchen and flat meetings to check in on wellbeing and catch problems early.",
+      "Mediate between flatmates and point residents to the right university support when something serious happens.",
+    ],
+  },
+  {
+    slug: "royal-holloway-student-ambassador",
+    org: "Royal Holloway",
+    role: "Student Ambassador",
+    dates: "Sep 2026 to present",
+    group: "leadership",
+    bullets: [
+      "Talk with prospective students and their families at open days and campus tours, and adapt how I present the university to each visitor.",
+    ],
+  },
+  {
     slug: "higherin-campus-ambassador",
     org: "Higherin",
     role: "Campus Ambassador",
     dates: "Feb 2026 to May 2026",
+    group: "leadership",
     bullets: [
       "Represented Higherin, the UK's leading student careers platform, at Royal Holloway as part of a national network of more than 1,500 ambassadors.",
       "Ran campus campaigns, in person and online, that reached 50+ students every week.",
-    ],
-  },
-  {
-    slug: "wetherspoon-bar-associate",
-    org: "J D Wetherspoon",
-    role: "Bar Associate",
-    dates: "Feb 2026 to present",
-    bullets: [
-      "Work bar and floor service at a large three floor pub in Windsor with a team of around 80, handling complaints calmly under pressure.",
     ],
   },
   {
@@ -263,9 +259,20 @@ export const experience: Experience[] = [
     org: "Palmy",
     role: "Marketing Coordinator",
     dates: "Aug 2025 to Oct 2025",
+    group: "other",
     bullets: [
       "Edited podcast episodes and cut trailers and shorts for YouTube, Instagram and TikTok.",
       "Ran SEO across platforms and designed the branding and thumbnails.",
+    ],
+  },
+  {
+    slug: "wetherspoon-bar-associate",
+    org: "J D Wetherspoon",
+    role: "Bar Associate",
+    dates: "Feb 2026 to present",
+    group: "other",
+    bullets: [
+      "Work bar and floor service at a large three floor pub in Windsor with a team of around 80, handling complaints calmly under pressure.",
     ],
   },
   {
@@ -273,13 +280,10 @@ export const experience: Experience[] = [
     org: "Freelance",
     role: "Video Editor",
     dates: "Since age 15",
+    group: "other",
     bullets: ["Began editing videos at 13 and was freelancing by 15."],
   },
 ];
-
-export function getExperience(slug: string) {
-  return experience.find((job) => job.slug === slug);
-}
 
 export const skills = [
   {
@@ -367,8 +371,6 @@ export const certifications = [
 ];
 
 export const about = {
-  curve: "Who Am I?",
-  kicker: "About Me",
   intro:
     "I'm a final year computer science student at Royal Holloway, focused on AI. Most of my time goes into RAG systems, agent engineering and fine-tuning models. I came to the UK on my own from a small town. I'm good with people, and probably better at SQL than I need to be.",
   lookingFor:
@@ -393,18 +395,6 @@ export const facts = [
 ];
 
 export const contact = {
-  curve: "Wanna Talk?",
-  kicker: "Get in Touch",
   blurb:
     "If you'd like to get in touch, email me or message me on LinkedIn. I always reply.",
 };
-
-export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
-}
-
-export function getProjectsByCategory(slug: string) {
-  return projects.filter((project) =>
-    project.tags.some((tag) => tag.toLowerCase() === slug.toLowerCase()),
-  );
-}

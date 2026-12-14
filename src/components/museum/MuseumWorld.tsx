@@ -384,7 +384,7 @@ export function MuseumWorld() {
         as well as the hall, so nobody has to wait for the doors to open to
         leave, and outside .museum-root for the same reason the veil is.
       */}
-      <Link href="/profile" className="museum-skip">
+      <Link href="/" className="museum-skip">
         Skip 3D
         <span aria-hidden="true"> →</span>
       </Link>
@@ -428,7 +428,7 @@ export function MuseumWorld() {
         {webgl === false ? (
           <div className="museum-nowebgl">
             <p>This browser can&rsquo;t run the 3D museum because WebGL isn&rsquo;t available.</p>
-            <Link href="/profile">View the full portfolio instead →</Link>
+            <Link href="/">View the full portfolio instead →</Link>
           </div>
         ) : null}
 

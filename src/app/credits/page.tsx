@@ -64,7 +64,7 @@ export default function CreditsPage() {
       </ul>
 
       <p className="credits-back">
-        <Link href="/">← Back to the museum</Link>
+        <Link href="/museum">← Back to the museum</Link>
       </p>
     </article>
   );
